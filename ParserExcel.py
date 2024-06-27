@@ -63,10 +63,13 @@ if __name__ == "__main__":
         dict_database_code_sum[values_key] = [somma_nok,somma_warning]
         #print("  error:  " + str(somma_nok) + "  warning:  " + str(somma_warning))
 
-    with open('output_code.csv', 'w') as output:
+    with open('output_code.csv', 'w+') as output:
         writer = csv.writer(output)
         for key, value in dict_database_code_sum.items():
          if (key == key_code ) :
             writer.writerow([key, "NOK" , "WARNING"])
          else:
             writer.writerow([key, value[0] , value[1]])
+    # delete empty rows
+    df = pd.read_csv('output_code.csv')
+    df.to_csv('output_code.csv', index=False)
