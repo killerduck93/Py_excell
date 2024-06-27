@@ -1,18 +1,22 @@
 
 import pandas as pd
 from openpyxl import Workbook, load_workbook
+import csv
 
 file_name = "nok_warning.xlsx"
 len_column_interested = 17 # select only relevant columns
-key_code = "Codice"
-key_cnc  = "Macchina"
-key_part = "N° Pz Lavor"
-
-dict_database = {}
-keys  = []
-codes = []
+key_code        = "Codice"
+key_cnc         = "Macchina"
+key_part        = "N° Pz Lavor"
+key_approval    = "Benestare"
+key_nok         = "NOK : Non può lavorare"
+key_warning     = "MIGLIORABILE : può lavorare ma intervenire"
+dict_database   = {}
+keys            = []
+codes           = []
 dict_database_code = {}
-cncs  = []
+dict_database_code_sum = []
+cncs            = []
 dict_database_cnc = {}
 
 
@@ -41,8 +45,25 @@ if __name__ == "__main__":
         if(values not in codes ) :
             codes.append(values)
             dict_database_code[values] = [dict_database[key_part][index]]
+            dict_database_code[values].append(dict_database[key_approval][index])
         else :
             dict_database_code[values].append(dict_database[key_part][index])
+            dict_database_code[values].append(dict_database[key_approval][index])
         index = index + 1
-    
-    print(dict_database_code["2006-836"])
+    print(dict_database_code["2006-836"])  
+
+    somma_nok = 0 ; somma_warning = 0 ; values_old = 0
+    for values in dict_database_code["2006-836"]:
+        if ( values == key_nok):
+            somma_nok= somma_nok + int(values_old)
+        elif (values == key_warning) :
+            somma_warning = somma_warning + int(values_old)
+
+        values_old = values
+
+     
+    print("  error:  " + str(somma_nok) + "  warning:  " + str(somma_warning))
+#   with open('output.csv', 'w') as output:
+#       writer = csv.writer(output)
+#       for key, value in dict_database_code.items():
+#        writer.writerow([key, value])
