@@ -15,7 +15,7 @@ dict_database   = {}
 keys            = []
 codes           = []
 dict_database_code = {}
-dict_database_code_sum = []
+dict_database_code_sum = {}
 cncs            = []
 dict_database_cnc = {}
 
@@ -50,19 +50,20 @@ if __name__ == "__main__":
             dict_database_code[values].append(dict_database[key_part][index])
             dict_database_code[values].append(dict_database[key_approval][index])
         index = index + 1
-    print(dict_database_code["2006-836"])  
+    
+    
+    for values_key in dict_database_code:
+        somma_nok = 0 ; somma_warning = 0 ; values_old = 0
+        for values in dict_database_code[values_key]:
+            if ( values == key_nok):
+                somma_nok= somma_nok + int(values_old)
+            elif (values == key_warning) :
+                somma_warning = somma_warning + int(values_old)
+            values_old = values
+        dict_database_code_sum[values_key] = [somma_nok,somma_warning]
+        #print("  error:  " + str(somma_nok) + "  warning:  " + str(somma_warning))
+    print((dict_database_code_sum))
 
-    somma_nok = 0 ; somma_warning = 0 ; values_old = 0
-    for values in dict_database_code["2006-836"]:
-        if ( values == key_nok):
-            somma_nok= somma_nok + int(values_old)
-        elif (values == key_warning) :
-            somma_warning = somma_warning + int(values_old)
-
-        values_old = values
-
-     
-    print("  error:  " + str(somma_nok) + "  warning:  " + str(somma_warning))
 #   with open('output.csv', 'w') as output:
 #       writer = csv.writer(output)
 #       for key, value in dict_database_code.items():
